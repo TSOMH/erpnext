@@ -38,7 +38,7 @@ def transaction_processing(data, from_doctype, to_doctype, args=None):
 	skipped_msg = ""
 
 	if skipped_records:
-		skipped_msg = _("{0} creation for the following records will be skipped.").format(to_doctype)
+		skipped_msg = _("{0} creation for the following records will be skipped.").format(_(to_doctype))
 
 		skipped_msg += (
 			"<br><br><ul>"
@@ -51,7 +51,9 @@ def transaction_processing(data, from_doctype, to_doctype, args=None):
 		return
 
 	frappe.msgprint(
-		_("Started a background job to create {1} {0}. {2}").format(to_doctype, length_of_data, skipped_msg)
+		_("Started a background job to create {1} {0}. {2}").format(
+			_(to_doctype), length_of_data, skipped_msg
+		)
 	)
 	frappe.enqueue(
 		job,
@@ -248,9 +250,9 @@ def show_job_status(failed: list[str], deserialized_data_count: int, to_doctype:
 	if not failed:
 		frappe.msgprint(
 			_("Creation of <b><a href='/app/{0}'>{1}(s)</a></b> successful").format(
-				to_doctype.lower().replace(" ", "-"), to_doctype
+				to_doctype.lower().replace(" ", "-"), _(to_doctype)
 			),
-			title="Successful",
+			title=_("Successful"),
 			indicator="green",
 			realtime=True,
 		)
@@ -259,9 +261,9 @@ def show_job_status(failed: list[str], deserialized_data_count: int, to_doctype:
 			_(
 				"""Creation of {0} partially successful.
 				Check <b><a href="/app/bulk-transaction-log">Bulk Transaction Log</a></b>"""
-			).format(to_doctype)
+			).format(_(to_doctype))
 			+ get_failed_list(failed),
-			title="Partially successful",
+			title=_("Partially successful"),
 			indicator="orange",
 			realtime=True,
 		)
@@ -270,9 +272,9 @@ def show_job_status(failed: list[str], deserialized_data_count: int, to_doctype:
 			_(
 				"""Creation of {0} failed.
 				Check <b><a href="/app/bulk-transaction-log">Bulk Transaction Log</a></b>"""
-			).format(to_doctype)
+			).format(_(to_doctype))
 			+ get_failed_list(failed),
-			title="Failed",
+			title=_("Failed"),
 			indicator="red",
 			realtime=True,
 		)
